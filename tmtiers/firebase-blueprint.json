@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Player": {
+      "title": "Player",
+      "description": "A player ranking entry for a specific subject.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the student/player."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["HT1", "HT2", "HT3", "HT4", "HT5", "LT1", "LT2", "LT3", "LT4", "LT5", "None"],
+          "description": "The tier assigned to the player."
+        },
+        "rank": {
+          "type": "number",
+          "description": "The numerical rank within the subject."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last time the ranking was updated."
+        }
+      },
+      "required": ["name", "tier", "rank", "updatedAt"]
+    },
+    "Log": {
+      "title": "Log",
+      "description": "An administrative activity log entry.",
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Activity description."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the activity."
+        }
+      },
+      "required": ["message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/subjects/{subjectId}/players/{playerId}": {
+      "schema": "Player",
+      "description": "Rankings for a specific subject."
+    },
+    "/players/{playerId}": {
+      "schema": "Player",
+      "description": "Root players collection for ID tracking and global management."
+    },
+    "/logs/{logId}": {
+      "schema": "Log",
+      "description": "Administrative activity logs."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TMTIERS",
+  "description": "A real-time subject ranking platform with tiers from LT5 to HT1.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
